@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-list="trusted">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -128,7 +128,7 @@
 <footer>
   <strong>El Dorado Home Group</strong>
   <span data-t="disc"></span><br><br>
-  Francisco (Freddy) Rodriguez &amp; Maria Rodriguez, Keller Williams Cary · 525 New Waverly Place, Cary, NC 27518<br>
+  Francisco (Freddy) Rodriguez, NC license 365776, and Maria Rodriguez, NC license 348900 · El Dorado Home Group, Keller Williams Realty Cary · 525 New Waverly Place, Cary, NC 27518<br>
   <span data-t="eho"></span>
 </footer>
 <script>
@@ -150,8 +150,24 @@ const T = {
   disc:'Compartimos estos negocios como cortesía. Tú decides a quién contratar, así que haz tus preguntas y compara opciones. El Dorado Home Group no garantiza su trabajo.',
   eho:'Cada oficina es de propiedad y operación independiente. Igualdad de oportunidad en la vivienda.'}
 };
+// Text that differs between the two hubs (the page's data-list says which one this is)
+const LT = {
+ network:{
+  en:{kicker:'Vendor Network',title:'Our vendor network',sub:'Local businesses we have spoken with across home services, lending, insurance and more. Compare your options and reach out directly.',
+   disc:'This list shares local businesses we have spoken with. Being listed is not a recommendation or an endorsement. You choose who you hire, and we suggest comparing two or three options. We do not receive referral fees or payments for including any business on this list. Some of these businesses have sponsored our community events, which does not affect who we list. We do not guarantee any business\u2019s work, licenses, insurance or pricing, so please ask them directly. Offers are set by each business. You are never required to use any lender, insurance agent or other provider mentioned here.'},
+  es:{kicker:'Red de proveedores',title:'Nuestra red de proveedores',sub:'Negocios locales con los que hemos hablado: servicios para el hogar, préstamos, seguros y más. Compara tus opciones y contáctalos directamente.',
+   disc:'Esta lista comparte negocios locales con los que hemos hablado. Estar en la lista no es una recomendación ni un respaldo. Tú decides a quién contratar, y te sugerimos comparar dos o tres opciones. No recibimos comisiones por referidos ni pagos por incluir a ningún negocio en esta lista. Algunos de estos negocios han patrocinado nuestros eventos comunitarios, lo cual no afecta a quién incluimos. No garantizamos el trabajo, las licencias, los seguros ni los precios de ningún negocio, así que pregúntales directamente. Las ofertas las define cada negocio. Nunca estás obligado a usar ningún prestamista, agente de seguros u otro proveedor mencionado aquí.'}},
+ trusted:{
+  en:{kicker:'Trusted Vendors',title:'Our trusted vendors',sub:'Businesses we have worked with or know well and would point our own clients to. Compare, ask questions and choose what fits you.',
+   disc:'We recommend these businesses based on our own experience. You are free to choose any provider, and we suggest comparing two or three options before you decide. We do not receive referral fees or payments for recommending any business on this list. Some of these businesses have sponsored our community events, which does not affect who we list. We do not guarantee any business\u2019s work, licenses, insurance or pricing, so please ask them directly. Offers are set by each business. You are never required to use any lender, insurance agent or other provider we mention.'},
+  es:{kicker:'Proveedores de confianza',title:'Nuestros proveedores de confianza',sub:'Negocios con los que hemos trabajado o que conocemos bien y que recomendaríamos a nuestros propios clientes. Compara, haz preguntas y escoge el que te convenga.',
+   disc:'Recomendamos estos negocios según nuestra propia experiencia. Eres libre de escoger cualquier proveedor, y te sugerimos comparar dos o tres opciones antes de decidir. No recibimos comisiones por referidos ni pagos por recomendar a ningún negocio de esta lista. Algunos de estos negocios han patrocinado nuestros eventos comunitarios, lo cual no afecta a quién incluimos. No garantizamos el trabajo, las licencias, los seguros ni los precios de ningún negocio, así que pregúntales directamente. Las ofertas las define cada negocio. Nunca estás obligado a usar ningún prestamista, agente de seguros u otro proveedor que mencionemos.'}}
+};
+const KIND = LT[document.documentElement.dataset.list] ? document.documentElement.dataset.list : 'network';
+Object.keys(T).forEach(k=>Object.assign(T[k], LT[KIND][k]));
+document.title = LT[KIND].en.kicker + ' | El Dorado Home Group';
 // Industry order on the page and its Spanish name
-const IND = [['Buying and Financing','Compra y financiamiento'],['Inspections and Environmental','Inspecciones y ambiente'],['Remodeling and Construction','Remodelación y construcción'],
+const IND = [['Buying and Financing','Compra y financiamiento'],['Insurance','Seguros'],['Inspections and Environmental','Inspecciones y ambiente'],['Remodeling and Construction','Remodelación y construcción'],
   ['Home Care','Cuidado del hogar'],['Food, Gifts and Events','Comida, regalos y eventos'],['Other','Otros']];
 const ROLE_ES = {'Owner':'A cargo del negocio','Founder':'A cargo del negocio','Co founder':'Equipo fundador','Insurance Broker':'Agente de seguros','Loan Officer':'Oficial de préstamos','Chef':'Chef','Contact':'Tu contacto'};
 const ROLE_EN = {'Contact':'Your contact','Co founder':'Co founder'};
