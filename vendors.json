@@ -163,26 +163,6 @@
    "logo": "logos/1292-blue-horizons.png"
   },
   {
-   "company": "Maribel Cleaning Services LLC",
-   "role": "Contact",
-   "industry": "Home Care",
-   "category": "Cleaning",
-   "categoryEs": "Limpieza",
-   "en": "Construction, rough, final and residential cleaning, plus commercial cleaning.",
-   "es": "Limpieza de construcción, preliminar, final y residencial, además de limpieza comercial.",
-   "tags": "Post construction, Final clean, Residential, Commercial",
-   "tagsEs": "Posconstrucción, Limpieza final, Residencial, Comercial",
-   "offer": "",
-   "offerEs": "",
-   "phone": "919-519-1621",
-   "email": "maribelcleaning2073@gmail.com",
-   "contact": "Maribel Cruz",
-   "web": "",
-   "ig": "",
-   "spanish": true,
-   "logo": "logos/1164-maribel-cleaning.png"
-  },
-  {
    "company": "Refreshed Housekeeping",
    "role": "Contact",
    "industry": "Home Care",
@@ -201,26 +181,6 @@
    "ig": "",
    "spanish": false,
    "logo": "logos/1165-refreshed.png"
-  },
-  {
-   "company": "Glowing Glove Company",
-   "role": "Contact",
-   "industry": "Home Care",
-   "category": "Exterior Cleaning",
-   "categoryEs": "Limpieza exterior",
-   "en": "Premium residential washing for homes across Wake County: windows, gutters, soft washing and pressure washing.",
-   "es": "Lavado residencial premium en el condado de Wake: ventanas, canaletas, lavado suave y lavado a presión.",
-   "tags": "Windows, Gutters, Soft washing, Pressure washing",
-   "tagsEs": "Ventanas, Canaletas, Lavado suave, Lavado a presión",
-   "offer": "",
-   "offerEs": "",
-   "phone": "919-453-4370",
-   "email": "info@glowingglove.com",
-   "contact": "Daniel Ageyev",
-   "web": "https://glowingglove.com",
-   "ig": "glowingglovecompany",
-   "spanish": false,
-   "logo": "logos/1357-glowing-glove.png"
   },
   {
    "company": "Comfort Air Heating & Cooling LLC",
