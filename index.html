@@ -48,10 +48,6 @@
   .bar-in{max-width:1080px;margin:0 auto}
   input[type=search]{width:100%;font:500 16px var(--sans);padding:13px 18px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink)}
   input[type=search]:focus{outline:2px solid var(--gold);border-color:var(--gold)}
-  .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
-  .chips::-webkit-scrollbar{display:none}
-  .chips button{flex:none;font:600 13px var(--sans);border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:8px 15px;cursor:pointer}
-  .chips button.on{background:var(--navy);border-color:var(--navy);color:#fff}
   main{max-width:1080px;margin:0 auto;padding:6px 16px 20px}
   .sec{margin-top:34px}
   .sec-h{display:flex;align-items:center;gap:14px;margin-bottom:16px}
@@ -64,7 +60,12 @@
   .tiles button span{font-size:24px;line-height:1}
   .tiles button small{font:500 12px var(--sans);color:var(--muted)}
   @media (hover:hover){.tiles button:hover{border-color:var(--gold)}}
-  .sec{scroll-margin-top:130px}
+  .tiles button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+  .tiles button.on small{color:#c9d6e2}
+  .tiles button.all{grid-column:1/-1;flex-direction:row;justify-content:center;align-items:center;gap:10px;font-size:15px;border-color:var(--gold)}
+  .tiles button.all small{color:inherit}
+  .back{display:block;margin:10px auto 0;font:600 13px var(--sans);border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:8px 16px;cursor:pointer}
+  .back[hidden]{display:none}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px;align-items:start}
   article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 10px 30px -24px rgba(8,31,48,.55)}
   .top{display:flex;gap:13px;align-items:flex-start}
@@ -130,7 +131,7 @@
 <nav class="tiles" id="tiles"><h2 data-t="need"></h2><div></div></nav>
 <div class="bar"><div class="bar-in">
   <input type="search" id="q" autocomplete="off">
-  <div class="chips" id="chips"></div>
+  <button type="button" class="back" id="back" data-t="back" hidden></button>
 </div></div>
 <main id="list"></main>
 <section class="cta">
@@ -151,7 +152,7 @@
 const T = {
  en:{powered:'Powered by',kicker:'Our Local Pros',title:'Local businesses for your home and your family',sub:'For buying, selling and everything after. Pick a category, then call or text them directly.',
   note:'“Owning a home comes with plenty of ‘who do I call?’ moments. Start here, and if you need something that is not listed, just text us.”',signed:'Freddy and Maria',
-  need:'What do you need?',more:'More info',less:'Less',offerTag:'Client offer',search:'Search a service, business or name',all:'All',call:'Call',text:'Text',email:'Email',web:'Website',es:'Habla español',usedUs:'We used',usedCl:'Clients used',
+  need:'What do you need?',seeAll:'See all vendors',back:'↑ Back to categories',more:'More info',less:'Less',offerTag:'Client offer',search:'Search a service, business or name',call:'Call',text:'Text',email:'Email',web:'Website',es:'Habla español',usedUs:'We used',usedCl:'Clients used',
   none:'Nothing matches that search. Text us and we will help you find someone.',err:'The list could not load. Please try again in a moment.',
   copy:'Copy referral to share',copied:'Copied! Paste it anywhere',
   gN:'Try giving {n} a call. Their information is below.',gN0:'Try reaching out to {n}. Their information is below.',ph:'Phone',em:'Email',wb:'Website',own:'Owner',cont:'Contact',ask:'Francisco (Freddy) and Maria Rodriguez are licensed real estate agents with El Dorado Home Group, powered by Keller Williams Realty Cary.',sgn:'Thinking about buying or selling a home? Call or text Francisco (Freddy) Rodriguez at 919-426-7984 or Maria Rodriguez at 919-671-5108.',full:'Full list',
@@ -161,7 +162,7 @@ const T = {
   eho:'Each office is independently owned and operated. Equal Housing Opportunity.'},
  es:{powered:'Con el respaldo de',kicker:'Profesionales locales',title:'Negocios locales para tu hogar y tu familia',sub:'Para comprar, vender y todo lo que viene después. Escoge una categoría y llámales o mándales un texto.',
   note:'“Tener casa trae muchos momentos de ‘a quién llamo?’. Empieza aquí, y si necesitas algo que no está en la lista, mándanos un texto.”',signed:'Freddy y Maria',
-  need:'¿Qué necesitas?',more:'Más info',less:'Menos',offerTag:'Oferta para clientes',search:'Busca un servicio, negocio o nombre',all:'Todos',call:'Llamar',text:'Texto',email:'Correo',web:'Página web',es:'Habla español',usedUs:'Lo usamos',usedCl:'Clientes lo usaron',
+  need:'¿Qué necesitas?',seeAll:'Ver todos los proveedores',back:'↑ Volver a las categorías',more:'Más info',less:'Menos',offerTag:'Oferta para clientes',search:'Busca un servicio, negocio o nombre',call:'Llamar',text:'Texto',email:'Correo',web:'Página web',es:'Habla español',usedUs:'Lo usamos',usedCl:'Clientes lo usaron',
   none:'No hay resultados. Mándanos un texto y te ayudamos a encontrar a alguien.',err:'No se pudo cargar la lista. Intenta de nuevo en un momento.',
   copy:'Copiar referido para compartir',copied:'Copiado! Pégalo donde quieras',
   gN:'Prueba llamando a {n}. Su información está abajo.',gN0:'Prueba contactar a {n}. Su información está abajo.',ph:'Teléfono',em:'Correo',wb:'Página web',own:'Dueño o fundador',cont:'Contacto',ask:'Francisco (Freddy) y Maria Rodriguez son agentes de bienes raíces con licencia de El Dorado Home Group, con el respaldo de Keller Williams Realty Cary.',sgn:'Vas a comprar o vender una casa? Llama o escribe a Francisco (Freddy) Rodriguez al 919-426-7984 o a Maria Rodriguez al 919-671-5108.',full:'Lista completa',
@@ -184,7 +185,8 @@ const ICON = {
 const params = new URLSearchParams(location.search);
 let lang = params.get('lang') || ((navigator.language||'').toLowerCase().startsWith('es') ? 'es' : 'en');
 if(!T[lang]) lang='en';
-let vendors = [], ind = '', failed = false;
+// ind: null = only the category buttons, '' = everyone, otherwise one category
+let vendors = [], ind = null, failed = false;
 const $ = id => document.getElementById(id);
 const es = () => lang==='es';
 const pick = (en,sp) => (es()?sp:en) || en || '';
@@ -262,21 +264,22 @@ function render(){
   document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
   const present=IND.map(x=>x[0]).filter(i=>vendors.some(v=>indOf(v)===i));
   const go=i=>{ ind=i; $('q').value=''; render(); const l=$('list'); window.scrollTo({top:window.scrollY+l.getBoundingClientRect().top-document.querySelector('.bar').offsetHeight, behavior:'auto'}); };
-  $('chips').replaceChildren(...['',...present].map(i=>{ const b=el('button', i===ind?'on':'', i?indName(i):L.all); b.onclick=()=>go(i); return b; }));
-  const on=$('chips').querySelector('.on'); if(on) $('chips').scrollLeft=on.offsetLeft-$('chips').offsetLeft-16;
   $('tiles').querySelector('div').replaceChildren(...present.map(i=>{ const b=el('button'), c=vendors.filter(v=>indOf(v)===i).length; b.type='button';
-    b.append(el('span','',EMOJI[i]), document.createTextNode(indName(i)), el('small','',String(c))); b.onclick=()=>go(i); return b; }));
+    b.append(el('span','',EMOJI[i]), document.createTextNode(indName(i)), el('small','',String(c))); b.onclick=()=>go(i); if(i===ind) b.className='on'; return b; }));
+  if(vendors.length){ const b=el('button', ind===''?'all on':'all', L.seeAll); b.type='button'; b.appendChild(el('small','','('+vendors.length+')')); b.onclick=()=>go(''); $('tiles').querySelector('div').appendChild(b); }
   const q=norm($('q').value);
-  const show=vendors.filter(v=>(!ind||indOf(v)===ind) && (!q||norm([v.company,v.contact,v.category,v.categoryEs,v.industry,indName(v.industry),v.en,v.es,v.tags,v.tagsEs].join(' ')).includes(q)));
+  const show=vendors.filter(v=>(q ? true : ind!==null && (!ind||indOf(v)===ind)) && (!q||norm([v.company,v.contact,v.category,v.categoryEs,v.industry,indName(v.industry),v.en,v.es,v.tags,v.tagsEs].join(' ')).includes(q)));
   const secs=present.map(i=>{ const mine=show.filter(v=>indOf(v)===i); if(!mine.length) return null;
     const s=el('section','sec'), h=el('div','sec-h'), g=el('div','grid'); h.append(el('h2','',indName(i)), el('i')); g.append(...mine.map(card)); s.append(h,g); return s; }).filter(Boolean);
-  if(!secs.length && (vendors.length||failed)) secs.push(el('div','empty', failed?L.err:L.none));
+  $('back').hidden = ind===null && !q;
+  if(!secs.length && (q&&vendors.length||failed)) secs.push(el('div','empty', failed?L.err:L.none));
   $('list').replaceChildren(...secs);
 }
 // light sweep across the logo, clipped to the logo's own shape
 (()=>{ const img=document.querySelector('.team'), s=document.querySelector('.shine'), m=`url("${img.getAttribute('src')}")`; s.style.webkitMaskImage=m; s.style.maskImage=m; s.classList.add('ready'); })();
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;render();});
 $('q').oninput=render;
+$('back').onclick=()=>{ ind=null; $('q').value=''; render(); $('tiles').scrollIntoView(); };
 render();
 fetch('vendors.json', {cache:'no-store'}).then(r=>r.json()).then(d=>{vendors=d.vendors||[];render();}).catch(()=>{failed=true;render();});
 </script>
