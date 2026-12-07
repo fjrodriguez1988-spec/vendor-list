@@ -185,8 +185,8 @@ const ICON = {
 const params = new URLSearchParams(location.search);
 let lang = params.get('lang') || ((navigator.language||'').toLowerCase().startsWith('es') ? 'es' : 'en');
 if(!T[lang]) lang='en';
-// ind: null = only the category buttons, '' = everyone, otherwise one category
-let vendors = [], ind = null, failed = false;
+// ind: '' = everyone (the default), otherwise one category
+let vendors = [], ind = '', failed = false;
 const $ = id => document.getElementById(id);
 const es = () => lang==='es';
 const pick = (en,sp) => (es()?sp:en) || en || '';
@@ -268,10 +268,10 @@ function render(){
     b.append(el('span','',EMOJI[i]), document.createTextNode(indName(i)), el('small','',String(c))); b.onclick=()=>go(i); if(i===ind) b.className='on'; return b; }));
   if(vendors.length){ const b=el('button', ind===''?'all on':'all', L.seeAll); b.type='button'; b.appendChild(el('small','','('+vendors.length+')')); b.onclick=()=>go(''); $('tiles').querySelector('div').appendChild(b); }
   const q=norm($('q').value);
-  const show=vendors.filter(v=>(q ? true : ind!==null && (!ind||indOf(v)===ind)) && (!q||norm([v.company,v.contact,v.category,v.categoryEs,v.industry,indName(v.industry),v.en,v.es,v.tags,v.tagsEs].join(' ')).includes(q)));
+  const show=vendors.filter(v=>(q ? true : (!ind||indOf(v)===ind)) && (!q||norm([v.company,v.contact,v.category,v.categoryEs,v.industry,indName(v.industry),v.en,v.es,v.tags,v.tagsEs].join(' ')).includes(q)));
   const secs=present.map(i=>{ const mine=show.filter(v=>indOf(v)===i); if(!mine.length) return null;
     const s=el('section','sec'), h=el('div','sec-h'), g=el('div','grid'); h.append(el('h2','',indName(i)), el('i')); g.append(...mine.map(card)); s.append(h,g); return s; }).filter(Boolean);
-  $('back').hidden = ind===null && !q;
+  $('back').hidden = !ind && !q;
   if(!secs.length && (q&&vendors.length||failed)) secs.push(el('div','empty', failed?L.err:L.none));
   $('list').replaceChildren(...secs);
 }
@@ -279,7 +279,7 @@ function render(){
 (()=>{ const img=document.querySelector('.team'), s=document.querySelector('.shine'), m=`url("${img.getAttribute('src')}")`; s.style.webkitMaskImage=m; s.style.maskImage=m; s.classList.add('ready'); })();
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;render();});
 $('q').oninput=render;
-$('back').onclick=()=>{ ind=null; $('q').value=''; render(); $('tiles').scrollIntoView(); };
+$('back').onclick=()=>{ ind=''; $('q').value=''; render(); $('tiles').scrollIntoView(); };
 render();
 fetch('vendors.json', {cache:'no-store'}).then(r=>r.json()).then(d=>{vendors=d.vendors||[];render();}).catch(()=>{failed=true;render();});
 </script>
