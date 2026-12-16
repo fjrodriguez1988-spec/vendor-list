@@ -173,8 +173,8 @@ const T = {
 };
 // Industry order on the page and its Spanish name
 const IND = [['Buying and Financing','Compra y financiamiento'],['Insurance','Seguros'],['Inspections and Environmental','Inspecciones y ambiente'],['Remodeling and Construction','Remodelación y construcción'],
-  ['Home Care','Cuidado del hogar'],['Cleaning','Limpieza'],['Property Management and Rentals','Administración de propiedades y rentas'],['Photography and Marketing','Fotografía y mercadeo'],['Food, Gifts and Events','Comida, regalos y eventos'],['Other','Otros']];
-const EMOJI = {'Buying and Financing':'🏦','Insurance':'🛡️','Inspections and Environmental':'🔍','Remodeling and Construction':'🔨','Home Care':'🏡','Cleaning':'🧽','Property Management and Rentals':'🔑','Photography and Marketing':'📸','Food, Gifts and Events':'🎁','Other':'✨'};
+  ['Electrician','Electricistas'],['Plumbing','Plomería'],['Heating and Air','Aire y calefacción'],['Chimney','Chimeneas'],['Lawn and Landscaping','Jardinería'],['Cleaning','Limpieza'],['Home Care','Cuidado del hogar'],['Property Management and Rentals','Administración de propiedades y rentas'],['Photography and Marketing','Fotografía y mercadeo'],['Food, Gifts and Events','Comida, regalos y eventos'],['Other','Otros']];
+const EMOJI = {'Buying and Financing':'🏦','Insurance':'🛡️','Inspections and Environmental':'🔍','Remodeling and Construction':'🔨','Home Care':'🏡','Electrician':'⚡','Plumbing':'🚰','Heating and Air':'❄️','Chimney':'🔥','Lawn and Landscaping':'🌿','Cleaning':'🧽','Property Management and Rentals':'🔑','Photography and Marketing':'📸','Food, Gifts and Events':'🎁','Other':'✨'};
 const ROLE_ES = {'Owner':'A cargo del negocio','Founder':'A cargo del negocio','Co founder':'Equipo fundador','Insurance Broker':'Agente de seguros','Loan Officer':'Oficial de préstamos','Chef':'Chef','Contact':'Tu contacto'};
 const ROLE_EN = {'Contact':'Your contact','Co founder':'Co founder'};
 const ICON = {
@@ -191,8 +191,9 @@ const $ = id => document.getElementById(id);
 const es = () => lang==='es';
 const pick = (en,sp) => (es()?sp:en) || en || '';
 const indName = i => { const r=IND.find(x=>x[0]===i); return r ? (es()?r[1]:r[0]) : i; };
-// Cleaning companies get their own section so they are easy to find
-const indOf = v => v.industry==='Home Care' && /clean/i.test(v.category) ? 'Cleaning' : IND.some(x=>x[0]===v.industry) ? v.industry : 'Other';
+// Trades get their own sections so they are easy to find
+const TRADE = {'Electrician':'Electrician','Plumber':'Plumbing','Heating and Air':'Heating and Air','Chimney':'Chimney','Landscaping':'Lawn and Landscaping'};
+const indOf = v => TRADE[v.category] || (v.industry==='Home Care' && /clean/i.test(v.category) ? 'Cleaning' : IND.some(x=>x[0]===v.industry) ? v.industry : 'Other');
 const norm = s => (s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const initials = s => s.replace(/\(.*?\)/g,'').replace(/,?\s+(llc|inc)\.?$/i,'').trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase();
 function el(tag, cls, text){ const e=document.createElement(tag); if(cls) e.className=cls; if(text) e.textContent=text; return e; }
@@ -268,7 +269,7 @@ function render(){
     b.append(el('span','',EMOJI[i]), document.createTextNode(indName(i)), el('small','',String(c))); b.onclick=()=>go(i); if(i===ind) b.className='on'; return b; }));
   if(vendors.length){ const b=el('button', ind===''?'all on':'all', L.seeAll); b.type='button'; b.appendChild(el('small','','('+vendors.length+')')); b.onclick=()=>go(''); $('tiles').querySelector('div').appendChild(b); }
   const q=norm($('q').value);
-  const show=vendors.filter(v=>(q ? true : (!ind||indOf(v)===ind)) && (!q||norm([v.company,v.contact,v.category,v.categoryEs,v.industry,indName(v.industry),v.en,v.es,v.tags,v.tagsEs].join(' ')).includes(q)));
+  const show=vendors.filter(v=>(q ? true : (!ind||indOf(v)===ind)) && (!q||norm([v.company,v.contact,v.category,v.categoryEs,v.industry,indName(v.industry),indName(indOf(v)),v.en,v.es,v.tags,v.tagsEs].join(' ')).includes(q)));
   const secs=present.map(i=>{ const mine=show.filter(v=>indOf(v)===i); if(!mine.length) return null;
     const s=el('section','sec'), h=el('div','sec-h'), g=el('div','grid'); h.append(el('h2','',indName(i)), el('i')); g.append(...mine.map(card)); s.append(h,g); return s; }).filter(Boolean);
   $('back').hidden = !ind && !q;
