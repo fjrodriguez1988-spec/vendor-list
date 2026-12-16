@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-16",
  "vendors": [
   {
    "company": "CLS Capital",
@@ -200,6 +200,26 @@
    "ig": "",
    "spanish": true,
    "logo": "logos/546-trihome.png"
+  },
+  {
+   "company": "Electric All Pro",
+   "role": "Owner",
+   "industry": "Remodeling and Construction",
+   "category": "Electrician",
+   "categoryEs": "Electricista",
+   "en": "Residential and light commercial electrical work in Raleigh, Durham, Cary and Wake Forest, with emergency service 24/7.",
+   "es": "Electricidad residencial y comercial ligera en Raleigh, Durham, Cary y Wake Forest, con servicio de emergencia 24/7.",
+   "tags": "Panel upgrades, EV chargers, Rewiring, Surge protection, Lighting, Ceiling fans, Hot tub wiring",
+   "tagsEs": "Cambio de panel, Cargadores para autos eléctricos, Recableado, Protección contra sobretensiones, Iluminación, Ventiladores de techo, Cableado para jacuzzi",
+   "offer": "",
+   "offerEs": "",
+   "phone": "919-670-4005",
+   "email": "info@electricallpro.com",
+   "contact": "Hugo Balbuena",
+   "web": "https://electricallpro.com",
+   "ig": "",
+   "spanish": true,
+   "logo": "logos/1145-electric-all-pro.png"
   },
   {
    "company": "Corteza, LLC",
