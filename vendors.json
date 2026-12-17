@@ -482,6 +482,26 @@
    "logo": "logos/378-jnj.png"
   },
   {
+   "company": "Thompson Lawn Service",
+   "role": "Owner",
+   "industry": "Home Care",
+   "category": "Landscaping",
+   "categoryEs": "Jardinería",
+   "en": "Lawn care and maintenance in Clayton and the surrounding area: mowing, edging and blowing, leaf cleanup, hedge trimming, mulch and pine straw.",
+   "es": "Cuidado y mantenimiento de jardines en Clayton y sus alrededores: corte de césped, bordes y soplado, limpieza de hojas, poda de setos, mantillo y paja de pino.",
+   "tags": "Lawn mowing, Lawn maintenance, Leaf cleanup, Hedge trimming, Mulch and pine straw",
+   "tagsEs": "Corte de césped, Mantenimiento de jardines, Limpieza de hojas, Poda de setos, Mantillo y paja de pino",
+   "offer": "",
+   "offerEs": "",
+   "phone": "919-634-2060",
+   "email": "james@thompsonlawnservice.com",
+   "contact": "James Thompson",
+   "web": "https://www.thompsonlawnservice.com",
+   "ig": "",
+   "spanish": false,
+   "logo": "logos/1290-thompson.png"
+  },
+  {
    "company": "ERS Plumbing Systems",
    "role": "Owner",
    "industry": "Home Care",
