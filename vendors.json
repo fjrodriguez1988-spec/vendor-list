@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "vendors": [
   {
    "company": "CLS Capital",
@@ -600,6 +600,26 @@
    "ig": "",
    "spanish": false,
    "logo": "logos/1356-occasions-by-m.jpg"
+  },
+  {
+   "company": "Whitmore AI",
+   "role": "Contact",
+   "industry": "AI and Automation",
+   "category": "AI for Real Estate",
+   "categoryEs": "Inteligencia artificial para bienes raíces",
+   "en": "Helps real estate agents and teams use AI day to day, from following up with leads to organizing client information, and trains your team to run it.",
+   "es": "Ayuda a agentes y equipos de bienes raíces a usar inteligencia artificial en el día a día, desde el seguimiento de prospectos hasta organizar la información de clientes, y entrena a tu equipo para usarla.",
+   "tags": "AI, Lead follow up, Client organization, Team training",
+   "tagsEs": "Inteligencia artificial, Seguimiento de prospectos, Organización de clientes, Capacitación",
+   "offer": "",
+   "offerEs": "",
+   "phone": "732-343-2823",
+   "email": "eugene@heywhitmore.ai",
+   "contact": "Eugene Cyckowski",
+   "web": "https://heywhitmore.ai",
+   "ig": "",
+   "spanish": false,
+   "logo": "logos/1165-whitmore.png"
   }
  ]
 }
