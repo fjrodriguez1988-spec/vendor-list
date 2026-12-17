@@ -200,17 +200,9 @@ function el(tag, cls, text){ const e=document.createElement(tag); if(cls) e.clas
 function svg(name){ const ns='http://www.w3.org/2000/svg', s=document.createElementNS(ns,'svg'), p=document.createElementNS(ns,'path'); s.setAttribute('viewBox','0 0 24 24'); p.setAttribute('d',ICON[name]); s.appendChild(p); return s; }
 function anchor(label, href, cls){ const a=el('a', cls||'', label); a.href=href; if(href.startsWith('http')){a.target='_blank'; a.rel='noopener';} return a; }
 function referralText(v){
-  const L=T[lang], n=(v.phone||'').replace(/\D/g,'').slice(-10);
+  const n=(v.phone||'').replace(/\D/g,'').slice(-10);
   const web=/^https?:\/\//i.test(v.web||'') ? v.web : '';
-  const owner=/^(Owner|Founder)$/i.test(v.role||'');
-  const svc=pick(v.category,v.categoryEs), name=v.company+(svc?' ('+svc+')':'');
-  const lines=[ L.ask, (n?L.gN:L.gN0).replace('{n}',name), '' ];
-  if(v.contact) lines.push(`${owner?L.own:L.cont}: ${v.contact}`);
-  if(n) lines.push(`${L.ph}: (${n.slice(0,3)}) ${n.slice(3,6)}-${n.slice(6)}`);
-  if(v.email) lines.push(`${L.em}: ${v.email}`);
-  if(web) lines.push(`${L.wb}: ${web}`);
-  lines.push('', L.sgn);
-  return lines.join('\n');
+  return [v.company, v.contact, n?`(${n.slice(0,3)}) ${n.slice(3,6)}-${n.slice(6)}`:'', v.email, web].filter(Boolean).join('\n');
 }
 async function copyText(t){
   try{ await navigator.clipboard.writeText(t); return true; }catch(e){}
