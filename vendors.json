@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-30",
  "vendors": [
   {
    "company": "CLS Capital",
@@ -520,6 +520,26 @@
    "ig": "ersplumbingsystems",
    "spanish": true,
    "logo": "logos/701-ers.png"
+  },
+  {
+   "company": "Batman Wildlife and Chimney Sweep, LLC",
+   "role": "Contact",
+   "industry": "Home Care",
+   "category": "Wildlife Removal",
+   "categoryEs": "Control de fauna silvestre",
+   "en": "Humane wildlife removal and exclusion for squirrels, bats, raccoons and rodents, plus chimney sweeping, across the Triangle, Sanford and the Sandhills.",
+   "es": "Retiro y exclusión de fauna silvestre como ardillas, murciélagos, mapaches y roedores, además de limpieza de chimeneas, en el Triangle, Sanford y los Sandhills.",
+   "tags": "Squirrel removal, Bat removal, Entry point sealing, Chimney sweeping",
+   "tagsEs": "Retiro de ardillas, Retiro de murciélagos, Sellado de entradas, Limpieza de chimeneas",
+   "offer": "",
+   "offerEs": "",
+   "phone": "910-725-9166",
+   "email": "batmanwildlifeservice@gmail.com",
+   "contact": "Taylor Norfleet",
+   "web": "https://batmanwildlife.com",
+   "ig": "",
+   "spanish": false,
+   "logo": "logos/1673-batman.png"
   },
   {
    "company": "Real Property Management Excellence",
