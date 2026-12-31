@@ -9,7 +9,7 @@
   if (!WEB_APP_URL && !preview) return;
 
   const S = {
-    en: { h: 'Welcome. See our local pros', p: 'Tell us who you are once. We will remember this device.',
+    en: { h: 'Welcome. See our local pros', p: 'Our local pros are local businesses for your home and family, like electricians, handymen, plumbers, lenders, inspectors, cleaners and more.',
       name: 'First and last name', phone: 'Mobile number', email: 'Email (optional)',
       plan: 'Are you thinking about buying or selling?', sell: 'Selling', buy: 'Buying', both: 'Both', no: 'Not right now',
       agent: 'Are you already working with a real estate agent?', yes: 'Yes', nope: 'No',
@@ -18,7 +18,7 @@
       consent: 'By tapping the button you agree that Francisco (Freddy) and Maria Rodriguez may call, text or email you. Message and data rates may apply. Reply STOP to opt out.',
       go: 'See the list',  raise: 'Thinking of buying or selling?', send: 'Send', thanks: 'Thank you. We will reach out soon.',
       close: 'Close', err: 'Please check your name and 10 digit mobile number.', rerr: 'Add their name and number and check the box, or choose No.' },
-    es: { h: 'Bienvenido. Mira nuestros profesionales locales', p: 'Dinos quién eres una sola vez. Recordaremos este dispositivo.',
+    es: { h: 'Bienvenido. Mira nuestros profesionales locales', p: 'Son negocios locales para tu hogar y tu familia, como electricistas, plomeros, arreglos en casa, prestamistas, inspectores, limpieza y más.',
       name: 'Nombre y apellido', phone: 'Número de celular', email: 'Correo (opcional)',
       plan: '¿Estás pensando en comprar o vender?', sell: 'Vender', buy: 'Comprar', both: 'Las dos', no: 'Por ahora no',
       agent: '¿Ya estás trabajando con un agente de bienes raíces?', yes: 'Sí', nope: 'No',
