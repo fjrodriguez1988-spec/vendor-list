@@ -14,19 +14,17 @@
       plan: 'Are you thinking about buying or selling?', sell: 'Selling', buy: 'Buying', both: 'Both', no: 'Not right now',
       agent: 'Are you already working with a real estate agent?', yes: 'Yes', nope: 'No',
       know: 'Know someone who is buying or selling?', rname: 'Their name', rphone: 'Their mobile number',
-      rok: 'They said it is okay for you to share this and for us to reach out.',
       consent: 'By tapping the button you agree that Francisco (Freddy) and Maria Rodriguez may call, text or email you. Message and data rates may apply. Reply STOP to opt out.',
       go: 'See the list',  raise: 'Thinking of buying or selling?', send: 'Send', thanks: 'Thank you. We will reach out soon.',
-      close: 'Close', err: 'Please check your name and 10 digit mobile number.', rerr: 'Add their name and number and check the box, or choose No.' },
+      close: 'Close', err: 'Please check your name and 10 digit mobile number.', rerr: 'Add their name and number, or choose No.' },
     es: { h: 'Bienvenido. Mira nuestros profesionales locales', p: 'Regístrate y recibe nuestra lista de profesionales locales: negocios para tu hogar y tu familia, como electricistas, plomeros, arreglos en casa, prestamistas, inspectores, limpieza, comida y regalos. Mira sus datos de contacto, llámales o mándales un texto y busca lo que necesitas.',
       name: 'Nombre y apellido', phone: 'Número de celular', email: 'Correo (opcional)',
       plan: '¿Estás pensando en comprar o vender?', sell: 'Vender', buy: 'Comprar', both: 'Las dos', no: 'Por ahora no',
       agent: '¿Ya estás trabajando con un agente de bienes raíces?', yes: 'Sí', nope: 'No',
       know: '¿Conoces a alguien que quiera comprar o vender?', rname: 'Su nombre', rphone: 'Su número de celular',
-      rok: 'Me dio permiso para compartirlo y para que ustedes le contacten.',
       consent: 'Al tocar el botón aceptas que Francisco (Freddy) y Maria Rodriguez te llamen, te manden textos o correos. Pueden aplicar cargos de mensajes y datos. Responde STOP para cancelar.',
       go: 'Ver la lista',  raise: '¿Piensas comprar o vender?', send: 'Enviar', thanks: 'Gracias. Te contactaremos pronto.',
-      close: 'Cerrar', err: 'Revisa tu nombre y tu celular de 10 dígitos.', rerr: 'Pon su nombre y número y marca la casilla, o escoge No.' }
+      close: 'Cerrar', err: 'Revisa tu nombre y tu celular de 10 dígitos.', rerr: 'Pon su nombre y número, o escoge No.' }
   };
   const t = k => S[document.documentElement.lang === 'es' ? 'es' : 'en'][k];
   const store = {
@@ -73,7 +71,6 @@
   .gate fieldset label{flex:1;min-width:90px;display:flex;gap:6px;align-items:center;justify-content:center;border:1px solid #e8e0d0;background:#fff;border-radius:999px;padding:9px 10px;font-size:14px;cursor:pointer}
   .gate .ref{display:flex;flex-direction:column;gap:8px}
   .gate .ref[hidden],.gate [hidden]{display:none}
-  .gate .ok{display:flex;gap:8px;font-size:13px;align-items:flex-start}
   .gate button.go{font:700 16px var(--sans);padding:14px;border:0;border-radius:12px;background:#0C2C42;color:#fff;cursor:pointer}
   .gate button.link{font:600 13px var(--sans);border:0;background:none;color:#8a5a24;text-decoration:underline;cursor:pointer;padding:6px}
   .gate .msg{color:#9b2c2c;font-weight:600}
@@ -86,15 +83,14 @@
   const intent = () => radios('plan', t('plan'), [['sell', t('sell')], ['buy', t('buy')], ['both', t('both')], ['no', t('no')]]) +
     radios('agent', t('agent'), [['yes', t('yes')], ['no', t('nope')]]) +
     radios('know', t('know'), [['yes', t('yes')], ['no', t('nope')]]) +
-    `<div class="ref" hidden>${field('refName', 'text', t('rname'))}${field('refPhone', 'tel', t('rphone'))}<label class="ok"><input type="checkbox" name="refOk">${t('rok')}</label></div>`;
+    `<div class="ref" hidden>${field('refName', 'text', t('rname'))}${field('refPhone', 'tel', t('rphone'))}</div>`;
 
   function read(form) {
     const d = new FormData(form), o = {};
     ['name', 'phone', 'email', 'plan', 'agent', 'know', 'refName', 'refPhone'].forEach(k => o[k] = String(d.get(k) || '').trim());
-    o.refOk = d.has('refOk') ? 'Yes' : '';
     return o;
   }
-  const refBad = o => o.know === 'yes' && (!o.refName || digits(o.refPhone).length !== 10 || !o.refOk);
+  const refBad = o => o.know === 'yes' && (!o.refName || digits(o.refPhone).length !== 10);
 
   function remember(o) { store.set({ name: o.name || '', phone: digits(o.phone), email: o.email || '' }); }
 
