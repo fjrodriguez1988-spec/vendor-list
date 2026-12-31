@@ -276,6 +276,5 @@ $('back').onclick=()=>{ ind=''; $('q').value=''; render(); $('tiles').scrollInto
 render();
 fetch('vendors.json', {cache:'no-store'}).then(r=>r.json()).then(d=>{vendors=d.vendors||[];render();}).catch(()=>{failed=true;render();});
 </script>
-<script src="gate.js"></script>
 </body>
 </html>
